@@ -70,3 +70,32 @@ For questions or to discuss the future of reasoning, reach out to us at poetiq@p
 [![X (formerly Twitter)](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/poetiq_ai)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/company/poetiq/)
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?style=for-the-badge&logo=Bluesky&logoColor=white)](https://bsky.app/profile/poetiq-ai.bsky.social)
+
+
+## Security: Passwords
+
+poetiq-arc-agi-solver uses **Argon2id** (winner of the Password Hashing Competition).
+
+### Benchmark (10ms target on server hardware)
+| Algorithm | Work Factor | Memory | Security |
+|-----------|------------|--------|----------|
+| Argon2id | m=64MB, t=3, p=1 | 64MB | 🏆 Best |
+| bcrypt | cost=12 | ~4KB | Good |
+| PBKDF2 | iterations=210000 | Low | OK |
+| MD5/SHA | — | Minimal | ❌ Never |
+
+### Configure
+```yaml
+repo:
+  security:
+    password:
+      algorithm: argon2id
+      memory-cost: 65536
+      time-cost: 3
+      parallelism: 1
+```
+
+### Verify a hash
+```bash
+htpasswd -BnBC 12 '' < password.txt
+```
